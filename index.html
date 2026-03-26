@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finditech LLC — Modern Financial Services</title>
+<meta name="description" content="Finditech LLC is a FinCEN-registered Money Services Business providing modern financial services, digital asset conversion, and cross-border payment solutions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0a1628;--navy-light:#111d35;--navy-mid:#162040;
+  --teal:#0fb5a2;--teal-dark:#0d9488;--teal-glow:rgba(15,181,162,.12);
+  --gold:#c9a84c;--gold-light:#dcc373;
+  --white:#f0f2f5;--white-pure:#ffffff;--gray:#8a9bb5;--gray-dark:#5a6a82;
+  --font-sans:'Inter',system-ui,-apple-system,sans-serif;
+  --font-serif:'Playfair Display',Georgia,serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-sans);background:var(--navy);color:var(--white);line-height:1.7;overflow-x:hidden}
+a{color:var(--teal);text-decoration:none;transition:.2s}
+a:hover{color:var(--teal-dark)}
+
+/* ── NAV ─────────────────────────── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 0;transition:background .3s,box-shadow .3s}
+nav.scrolled{background:rgba(10,22,40,.95);backdrop-filter:blur(12px);box-shadow:0 1px 30px rgba(0,0,0,.4)}
+.nav-inner{max-width:1140px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--font-sans);font-weight:700;font-size:1.35rem;letter-spacing:1.5px;color:var(--white-pure)}
+.logo span{color:var(--teal)}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav-links a{color:var(--gray);font-size:.85rem;font-weight:500;letter-spacing:.5px;text-transform:uppercase;transition:.2s}
+.nav-links a:hover{color:var(--teal)}
+.lang-toggle{display:inline-flex;align-items:center;background:var(--navy-mid);border:1px solid rgba(138,155,181,.2);border-radius:100px;padding:2px;cursor:pointer;margin-left:.5rem}
+.lang-btn{padding:.3rem .7rem;border-radius:100px;font-size:.7rem;font-weight:700;letter-spacing:.8px;color:var(--gray);background:transparent;border:none;cursor:pointer;transition:.2s;font-family:var(--font-sans)}
+.lang-btn.active{background:var(--teal);color:var(--navy)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:22px;height:2px;background:var(--white);transition:.3s}
+
+/* ── HERO ────────────────────────── */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(15,181,162,.06) 0%,transparent 60%),radial-gradient(ellipse at 70% 30%,rgba(201,168,76,.04) 0%,transparent 50%)}
+.hero-inner{max-width:1140px;margin:0 auto;padding:0 2rem;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:var(--teal-glow);border:1px solid rgba(15,181,162,.25);border-radius:100px;padding:.4rem 1rem;margin-bottom:1.5rem;font-size:.75rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--teal)}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{font-family:var(--font-serif);font-size:clamp(2.4rem,5vw,3.8rem);font-weight:700;line-height:1.15;margin-bottom:1.2rem;color:var(--white-pure)}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero p{font-size:1.1rem;color:var(--gray);max-width:560px;margin-bottom:2rem;line-height:1.8}
+.hero-cta{display:inline-flex;align-items:center;gap:.5rem;background:var(--teal);color:var(--navy);padding:.75rem 2rem;border-radius:6px;font-weight:600;font-size:.9rem;letter-spacing:.3px;transition:.3s}
+.hero-cta:hover{background:var(--teal-dark);color:var(--navy);transform:translateY(-1px);box-shadow:0 8px 30px rgba(15,181,162,.25)}
+.hero-stats{display:flex;gap:3rem;margin-top:3.5rem;padding-top:2rem;border-top:1px solid rgba(138,155,181,.12)}
+.hero-stat h3{font-size:1.6rem;font-weight:700;color:var(--teal)}
+.hero-stat p{font-size:.78rem;color:var(--gray);text-transform:uppercase;letter-spacing:.8px;margin-top:.15rem}
+
+/* ── SECTIONS ────────────────────── */
+section{padding:6rem 0}
+.container{max-width:1140px;margin:0 auto;padding:0 2rem}
+.section-label{font-size:.72rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);margin-bottom:.75rem}
+.section-title{font-family:var(--font-serif);font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:700;color:var(--white-pure);margin-bottom:1rem}
+.section-desc{color:var(--gray);font-size:1rem;max-width:600px;line-height:1.8;margin-bottom:3rem}
+.divider{width:50px;height:2px;background:var(--teal);margin:1rem 0 2rem}
+
+/* ── ABOUT ───────────────────────── */
+.about{background:var(--navy-light)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.about-text p{color:var(--gray);margin-bottom:1.2rem;line-height:1.85}
+.about-text p strong{color:var(--white-pure)}
+.about-card{background:var(--navy-mid);border:1px solid rgba(138,155,181,.1);border-radius:12px;padding:2.5rem;position:relative;overflow:hidden}
+.about-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.about-card h4{font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem}
+.about-item{display:flex;gap:1rem;margin-bottom:1.2rem;align-items:flex-start}
+.about-icon{width:36px;height:36px;border-radius:8px;background:var(--teal-glow);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--teal);font-size:.9rem;font-weight:700}
+.about-item-text h5{font-size:.85rem;font-weight:600;color:var(--white-pure);margin-bottom:.1rem}
+.about-item-text p{font-size:.8rem;color:var(--gray);line-height:1.5}
+
+/* ── SERVICES ────────────────────── */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.service-card{background:var(--navy-light);border:1px solid rgba(138,155,181,.08);border-radius:12px;padding:2rem 1.8rem;transition:.3s;position:relative;overflow:hidden}
+.service-card:hover{border-color:rgba(15,181,162,.2);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.service-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--teal);opacity:0;transition:.3s}
+.service-card:hover::after{opacity:1}
+.service-num{font-size:.7rem;font-weight:700;color:var(--teal);letter-spacing:1.5px;margin-bottom:.8rem}
+.service-card h3{font-size:1.05rem;font-weight:600;color:var(--white-pure);margin-bottom:.7rem}
+.service-card p{font-size:.85rem;color:var(--gray);line-height:1.7}
+
+/* ── COMPLIANCE ──────────────────── */
+.compliance{background:var(--navy-light)}
+.compliance-banner{background:linear-gradient(135deg,var(--navy-mid),rgba(15,181,162,.08));border:1px solid rgba(15,181,162,.15);border-radius:12px;padding:2.5rem 3rem;display:flex;align-items:center;gap:2.5rem;margin-bottom:2.5rem}
+.compliance-shield{width:72px;height:72px;border-radius:50%;background:var(--teal-glow);border:2px solid var(--teal);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.compliance-shield svg{width:32px;height:32px;fill:var(--teal)}
+.compliance-banner h3{font-size:1.15rem;font-weight:600;color:var(--white-pure);margin-bottom:.3rem}
+.compliance-banner p{font-size:.88rem;color:var(--gray);line-height:1.7}
+.compliance-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+.comp-item{background:var(--navy-mid);border:1px solid rgba(138,155,181,.08);border-radius:10px;padding:1.5rem 1.8rem;display:flex;gap:1rem;align-items:flex-start}
+.comp-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);margin-top:.45rem;flex-shrink:0}
+.comp-item h4{font-size:.88rem;font-weight:600;color:var(--white-pure);margin-bottom:.15rem}
+.comp-item p{font-size:.8rem;color:var(--gray);line-height:1.6}
+
+/* ── CONTACT ─────────────────────── */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.contact-info{display:flex;flex-direction:column;gap:1.8rem}
+.contact-block{display:flex;gap:1rem;align-items:flex-start}
+.contact-icon{width:42px;height:42px;border-radius:10px;background:var(--teal-glow);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.contact-icon svg{width:18px;height:18px;stroke:var(--teal);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.contact-block h4{font-size:.8rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gray-dark);margin-bottom:.35rem}
+.contact-block p,.contact-block a{font-size:.92rem;color:var(--white);line-height:1.7}
+.contact-block a:hover{color:var(--teal)}
+.contact-cta{background:var(--navy-light);border:1px solid rgba(138,155,181,.1);border-radius:12px;padding:2.5rem;position:relative;overflow:hidden}
+.contact-cta::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.contact-cta h3{font-size:1.15rem;font-weight:600;color:var(--white-pure);margin-bottom:.8rem}
+.contact-cta p{font-size:.88rem;color:var(--gray);line-height:1.8;margin-bottom:1.5rem}
+.contact-cta a.btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--teal);color:var(--navy);padding:.65rem 1.8rem;border-radius:6px;font-weight:600;font-size:.85rem;transition:.3s}
+.contact-cta a.btn:hover{background:var(--teal-dark);color:var(--navy)}
+
+/* ── FOOTER ──────────────────────── */
+footer{border-top:1px solid rgba(138,155,181,.1);padding:2.5rem 0}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-left p{font-size:.78rem;color:var(--gray-dark)}
+.footer-right{font-size:.72rem;color:var(--gray-dark);letter-spacing:.3px}
+
+/* ── RESPONSIVE ──────────────────── */
+@media(max-width:900px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .services-grid{grid-template-columns:1fr}
+  .compliance-grid{grid-template-columns:1fr}
+  .compliance-banner{flex-direction:column;text-align:center;padding:2rem 1.5rem}
+  .hero-stats{flex-direction:column;gap:1.5rem}
+  .lang-toggle-mobile{display:inline-flex !important}
+}
+@media(max-width:600px){
+  .hero h1{font-size:2rem}
+  section{padding:4rem 0}
+}
+.lang-toggle-mobile{display:none;align-items:center;background:var(--navy-mid);border:1px solid rgba(138,155,181,.2);border-radius:100px;padding:2px}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav id="nav">
+  <div class="nav-inner">
+    <div class="logo">FINDI<span>TECH</span></div>
+    <ul class="nav-links">
+      <li><a href="#about" data-en="About" data-es="Nosotros">About</a></li>
+      <li><a href="#services" data-en="Services" data-es="Servicios">Services</a></li>
+      <li><a href="#compliance" data-en="Compliance" data-es="Compliance">Compliance</a></li>
+      <li><a href="#contact" data-en="Contact" data-es="Contacto">Contact</a></li>
+      <li>
+        <div class="lang-toggle" id="langToggle">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="es">ES</button>
+        </div>
+      </li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:.8rem">
+      <div class="lang-toggle-mobile" id="langToggleMobile">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="es">ES</button>
+      </div>
+      <div class="hamburger" onclick="this.classList.toggle('active')">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge" data-en="FinCEN Registered MSB" data-es="MSB Registrada en FinCEN">FinCEN Registered MSB</div>
+    <h1 data-en="Modern<br><em>Financial</em> Services" data-es="Servicios<br><em>Financieros</em> Modernos">Modern<br><em>Financial</em> Services</h1>
+    <p data-en="Finditech LLC provides secure, compliant digital asset conversion and cross-border payment services for individuals and businesses." data-es="Finditech LLC ofrece servicios seguros y regulados de conversi&oacute;n de activos digitales y pagos transfronterizos para individuos y empresas.">Finditech LLC provides secure, compliant digital asset conversion and cross-border payment services for individuals and businesses.</p>
+    <a href="#contact" class="hero-cta" data-en="Get in Touch &rarr;" data-es="Cont&aacute;ctanos &rarr;">Get in Touch &rarr;</a>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <h3>MSB</h3>
+        <p data-en="FinCEN Registered" data-es="Registrada en FinCEN">FinCEN Registered</p>
+      </div>
+      <div class="hero-stat">
+        <h3>BSA/AML</h3>
+        <p data-en="Full Compliance Program" data-es="Programa de Cumplimiento">Full Compliance Program</p>
+      </div>
+      <div class="hero-stat">
+        <h3>FDIC</h3>
+        <p data-en="Insured Banking Partners" data-es="Socios Bancarios Asegurados">Insured Banking Partners</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="section-label" data-en="About Us" data-es="Nosotros">About Us</div>
+        <h2 class="section-title" data-en="Built for Trust.<br>Designed for Scale." data-es="Construida para la Confianza.<br>Dise&ntilde;ada para Escalar.">Built for Trust.<br>Designed for Scale.</h2>
+        <div class="divider"></div>
+        <p data-en="Finditech LLC is a <strong>Wyoming-registered Limited Liability Company</strong> and federally registered <strong>Money Services Business (MSB)</strong> operating under FinCEN regulation." data-es="Finditech LLC es una <strong>sociedad de responsabilidad limitada registrada en Wyoming</strong> y una <strong>Empresa de Servicios Monetarios (MSB)</strong> registrada federalmente bajo la regulaci&oacute;n de FinCEN.">Finditech LLC is a <strong>Wyoming-registered Limited Liability Company</strong> and federally registered <strong>Money Services Business (MSB)</strong> operating under FinCEN regulation.</p>
+        <p data-en="We operate the <strong>ANDEX platform</strong> (<a href='https://andex.net' target='_blank'>andex.net</a>), providing individuals and businesses with secure access to digital dollar assets and cross-border settlement infrastructure." data-es="Operamos la <strong>plataforma ANDEX</strong> (<a href='https://andex.net' target='_blank'>andex.net</a>), brindando a individuos y empresas acceso seguro a activos digitales en d&oacute;lares e infraestructura de liquidaci&oacute;n transfronteriza.">We operate the <strong>ANDEX platform</strong> (<a href="https://andex.net" target="_blank">andex.net</a>), providing individuals and businesses with secure access to digital dollar assets and cross-border settlement infrastructure.</p>
+        <p data-en="Our US operations are based in <strong>Casper, Wyoming</strong>, serving clients across the Americas through a fully digital infrastructure." data-es="Nuestras operaciones en EE.UU. se encuentran en <strong>Casper, Wyoming</strong>, sirviendo a clientes en toda Am&eacute;rica a trav&eacute;s de una infraestructura 100% digital.">Our US operations are based in <strong>Casper, Wyoming</strong>, serving clients across the Americas through a fully digital infrastructure.</p>
+      </div>
+      <div class="about-card">
+        <h4 data-en="Corporate Details" data-es="Datos Corporativos">Corporate Details</h4>
+        <div class="about-item">
+          <div class="about-icon">&#9679;</div>
+          <div class="about-item-text">
+            <h5 data-en="Legal Entity" data-es="Entidad Legal">Legal Entity</h5>
+            <p>Finditech LLC — Wyoming, USA</p>
+          </div>
+        </div>
+        <div class="about-item">
+          <div class="about-icon">&#9679;</div>
+          <div class="about-item-text">
+            <h5 data-en="FinCEN Registration" data-es="Registro FinCEN">FinCEN Registration</h5>
+            <p>MSB Reg. No. MRX26-00003803</p>
+          </div>
+        </div>
+        <div class="about-item">
+          <div class="about-icon">&#9679;</div>
+          <div class="about-item-text">
+            <h5 data-en="Platform" data-es="Plataforma">Platform</h5>
+            <p>ANDEX — andex.net</p>
+          </div>
+        </div>
+        <div class="about-item">
+          <div class="about-icon">&#9679;</div>
+          <div class="about-item-text">
+            <h5 data-en="Banking" data-es="Banca">Banking</h5>
+            <p data-en="FDIC-insured US banking partners" data-es="Socios bancarios asegurados por FDIC">FDIC-insured US banking partners</p>
+          </div>
+        </div>
+        <div class="about-item">
+          <div class="about-icon">&#9679;</div>
+          <div class="about-item-text">
+            <h5 data-en="Operations" data-es="Operaciones">Operations</h5>
+            <p data-en="100% Digital — Americas" data-es="100% Digital — Am&eacute;ricas">100% Digital — Americas</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section id="services">
+  <div class="container">
+    <div class="section-label" data-en="Services" data-es="Servicios">Services</div>
+    <h2 class="section-title" data-en="What We Do" data-es="Qu&eacute; Hacemos">What We Do</h2>
+    <p class="section-desc" data-en="We bridge the gap between traditional finance and the digital asset ecosystem, providing compliant infrastructure for institutions and individuals." data-es="Conectamos las finanzas tradicionales con el ecosistema de activos digitales, brindando infraestructura regulada para instituciones e individuos.">We bridge the gap between traditional finance and the digital asset ecosystem, providing compliant infrastructure for institutions and individuals.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <h3 data-en="Digital Asset Conversion" data-es="Conversi&oacute;n de Activos Digitales">Digital Asset Conversion</h3>
+        <p data-en="Seamless conversion between US dollars and digital dollar assets (USDT, USDC) through regulated banking channels with full AML compliance." data-es="Conversi&oacute;n fluida entre d&oacute;lares estadounidenses y activos digitales en d&oacute;lares (USDT, USDC) a trav&eacute;s de canales bancarios regulados con pleno cumplimiento AML.">Seamless conversion between US dollars and digital dollar assets (USDT, USDC) through regulated banking channels with full AML compliance.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <h3 data-en="Cross-Border Settlements" data-es="Liquidaciones Transfronterizas">Cross-Border Settlements</h3>
+        <p data-en="Efficient cross-border payment execution connecting Latin American markets with the US financial system via ACH, wire, and digital asset rails." data-es="Ejecuci&oacute;n eficiente de pagos transfronterizos conectando mercados latinoamericanos con el sistema financiero de EE.UU. v&iacute;a ACH, transferencias y rieles digitales.">Efficient cross-border payment execution connecting Latin American markets with the US financial system via ACH, wire, and digital asset rails.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <h3 data-en="Third-Party Payment Services" data-es="Servicios de Pago a Terceros">Third-Party Payment Services</h3>
+        <p data-en="Payment execution on behalf of verified clients, with full OFAC screening, beneficiary verification, and BSA-compliant documentation." data-es="Ejecuci&oacute;n de pagos por cuenta de clientes verificados, con screening OFAC completo, verificaci&oacute;n de beneficiarios y documentaci&oacute;n conforme a BSA.">Payment execution on behalf of verified clients, with full OFAC screening, beneficiary verification, and BSA-compliant documentation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ COMPLIANCE ═══ -->
+<section class="compliance" id="compliance">
+  <div class="container">
+    <div class="section-label" data-en="Regulatory Compliance" data-es="Cumplimiento Regulatorio">Regulatory Compliance</div>
+    <h2 class="section-title" data-en="Licensed &amp; Compliant" data-es="Licenciada y en Cumplimiento">Licensed &amp; Compliant</h2>
+    <p class="section-desc" data-en="Operating within the highest regulatory standards to protect our clients and partners." data-es="Operamos bajo los m&aacute;s altos est&aacute;ndares regulatorios para proteger a nuestros clientes y socios.">Operating within the highest regulatory standards to protect our clients and partners.</p>
+
+    <div class="compliance-banner">
+      <div class="compliance-shield">
+        <svg viewBox="0 0 24 24"><path d="M12 2L3 7v5c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7L12 2zm0 2.18l7 3.82v4c0 4.52-3.13 8.72-7 9.93C8.13 20.72 5 16.52 5 12V8l7-3.82z"/><path d="M10 15.5l-3.5-3.5 1.41-1.41L10 12.67l5.59-5.59L17 8.5l-7 7z"/></svg>
+      </div>
+      <div>
+        <h3 data-en="FinCEN Registered Money Services Business" data-es="Empresa de Servicios Monetarios Registrada en FinCEN">FinCEN Registered Money Services Business</h3>
+        <p data-en="Registration No. <strong>MRX26-00003803</strong> — Active since March 2026. Licensed as Money Transmitter, Dealer in Foreign Exchange, and Provider of Prepaid Access under the Bank Secrecy Act (31 U.S.C. 5330)." data-es="Registro No. <strong>MRX26-00003803</strong> — Activo desde marzo 2026. Licenciada como Transmisora de Dinero, Operadora de Cambio de Divisas y Proveedora de Acceso Prepago bajo la Ley de Secreto Bancario (31 U.S.C. 5330).">Registration No. <strong>MRX26-00003803</strong> — Active since March 2026. Licensed as Money Transmitter, Dealer in Foreign Exchange, and Provider of Prepaid Access under the Bank Secrecy Act (31 U.S.C. 5330).</p>
+      </div>
+    </div>
+
+    <div class="compliance-grid">
+      <div class="comp-item">
+        <div class="comp-dot"></div>
+        <div>
+          <h4 data-en="AML/BSA Program" data-es="Programa AML/BSA">AML/BSA Program</h4>
+          <p data-en="Comprehensive Anti-Money Laundering program with designated Compliance Officer, transaction monitoring, and SAR filing procedures." data-es="Programa integral Anti-Lavado de Dinero con Oficial de Cumplimiento designado, monitoreo de transacciones y procedimientos de reporte SAR.">Comprehensive Anti-Money Laundering program with designated Compliance Officer, transaction monitoring, and SAR filing procedures.</p>
+        </div>
+      </div>
+      <div class="comp-item">
+        <div class="comp-dot"></div>
+        <div>
+          <h4 data-en="KYC / Customer Due Diligence" data-es="KYC / Debida Diligencia del Cliente">KYC / Customer Due Diligence</h4>
+          <p data-en="Rigorous customer identification and verification process for all clients, including enhanced due diligence for high-risk profiles." data-es="Proceso riguroso de identificaci&oacute;n y verificaci&oacute;n de clientes, incluyendo debida diligencia reforzada para perfiles de alto riesgo.">Rigorous customer identification and verification process for all clients, including enhanced due diligence for high-risk profiles.</p>
+        </div>
+      </div>
+      <div class="comp-item">
+        <div class="comp-dot"></div>
+        <div>
+          <h4 data-en="OFAC &amp; Sanctions Screening" data-es="Screening OFAC y Sanciones">OFAC &amp; Sanctions Screening</h4>
+          <p data-en="Real-time screening of all clients, counterparties, and transactions against OFAC, UN, and EU sanctions lists." data-es="Screening en tiempo real de todos los clientes, contrapartes y transacciones contra las listas de sanciones OFAC, ONU y UE.">Real-time screening of all clients, counterparties, and transactions against OFAC, UN, and EU sanctions lists.</p>
+        </div>
+      </div>
+      <div class="comp-item">
+        <div class="comp-dot"></div>
+        <div>
+          <h4 data-en="Record Retention &amp; Audit" data-es="Retenci&oacute;n de Registros y Auditor&iacute;a">Record Retention &amp; Audit</h4>
+          <p data-en="Minimum 5-year record retention per BSA requirements. Annual independent audit of AML program and internal controls." data-es="Retenci&oacute;n m&iacute;nima de registros por 5 a&ntilde;os seg&uacute;n requisitos BSA. Auditor&iacute;a independiente anual del programa AML y controles internos.">Minimum 5-year record retention per BSA requirements. Annual independent audit of AML program and internal controls.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PLATFORM ═══ -->
+<section style="padding:3rem 0;border-top:1px solid rgba(138,155,181,.08);border-bottom:1px solid rgba(138,155,181,.08);background:var(--navy-mid)">
+  <div class="container" style="text-align:center">
+    <div class="section-label" style="margin-bottom:.5rem" data-en="Platform" data-es="Plataforma">Platform</div>
+    <div style="display:inline-flex;align-items:center;gap:1.5rem;background:var(--navy);border:1px solid rgba(15,181,162,.15);border-radius:12px;padding:1.2rem 2.5rem;margin-top:.5rem">
+      <div>
+        <a href="https://andex.lat" target="_blank" style="font-size:1.4rem;font-weight:700;color:var(--white-pure);letter-spacing:1px">ANDEX<span style="color:var(--teal)">.lat</span></a>
+        <p style="font-size:.78rem;color:var(--gray);margin-top:.2rem;letter-spacing:.5px" data-en="Digital Asset Platform for Latin America" data-es="Plataforma de Activos Digitales para Latinoam&eacute;rica">Digital Asset Platform for Latin America</p>
+      </div>
+      <span style="background:var(--teal-glow);border:1px solid rgba(15,181,162,.3);color:var(--teal);font-size:.65rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:.3rem .8rem;border-radius:100px">Coming Soon</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label" data-en="Contact" data-es="Contacto">Contact</div>
+    <h2 class="section-title" data-en="Get in Touch" data-es="Ponete en Contacto">Get in Touch</h2>
+    <p class="section-desc" data-en="We're here to assist you with onboarding, compliance inquiries, and partnership opportunities." data-es="Estamos aqu&iacute; para ayudarte con el onboarding, consultas de compliance y oportunidades de partnership.">We're here to assist you with onboarding, compliance inquiries, and partnership opportunities.</p>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-block">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <h4>Email</h4>
+            <p><a href="mailto:management@finditech.net">management@finditech.net</a></p>
+            <p><a href="mailto:operations@finditech.net">operations@finditech.net</a></p>
+          </div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div>
+            <h4 data-en="Phone" data-es="Tel&eacute;fono">Phone</h4>
+            <p><a href="tel:+13073924487">+1 (307) 392-4487</a></p>
+          </div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <h4 data-en="Registered Office" data-es="Oficina Registrada">Registered Office</h4>
+            <p>5830 E 2nd St, Ste 7000 #26661<br>Casper, WY 82609<br>United States</p>
+          </div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+          </div>
+          <div>
+            <h4 data-en="Websites" data-es="Sitios Web">Websites</h4>
+            <p><a href="https://finditech.net" target="_blank">finditech.net</a></p>
+            <p><a href="https://andex.net" target="_blank">andex.net</a> (ANDEX Platform)</p>
+          </div>
+        </div>
+      </div>
+      <div class="contact-cta">
+        <h3 data-en="Ready to get started?" data-es="&iquest;Listo para comenzar?">Ready to get started?</h3>
+        <p data-en="Whether you're an individual looking for digital asset access or a business seeking cross-border payment solutions, our team is ready to assist with onboarding and compliance." data-es="Ya sea que busques acceso a activos digitales o soluciones de pagos transfronterizos para tu empresa, nuestro equipo est&aacute; listo para asistirte con el onboarding y compliance.">Whether you're an individual looking for digital asset access or a business seeking cross-border payment solutions, our team is ready to assist with onboarding and compliance.</p>
+        <p data-en="All clients undergo our KYC/AML verification process to ensure a safe and compliant experience." data-es="Todos los clientes pasan por nuestro proceso de verificaci&oacute;n KYC/AML para garantizar una experiencia segura y regulada.">All clients undergo our KYC/AML verification process to ensure a safe and compliant experience.</p>
+        <a href="mailto:management@finditech.net" class="btn" data-en="Contact Management &rarr;" data-es="Contactar Management &rarr;">Contact Management &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <p>&copy; 2025 — 2026 Finditech LLC. All rights reserved.</p>
+        <p style="margin-top:.3rem">FinCEN MSB Registration No. MRX26-00003803</p>
+      </div>
+      <div class="footer-right">
+        FINDITECH LLC &mdash; Casper, Wyoming
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Nav scroll effect
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+// ── Language Toggle ──────────────────────────────────────────────
+let currentLang = 'en';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+
+  // Update all elements with data-en / data-es
+  document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+    const val = el.getAttribute('data-' + lang);
+    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+      el.placeholder = val;
+    } else {
+      el.innerHTML = val;
+    }
+  });
+
+  // Update active button state on both toggles
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === lang);
+  });
+}
+
+// Desktop toggle
+document.getElementById('langToggle').addEventListener('click', function(e) {
+  if (e.target.classList.contains('lang-btn')) {
+    setLang(e.target.dataset.lang);
+  }
+});
+
+// Mobile toggle
+document.getElementById('langToggleMobile').addEventListener('click', function(e) {
+  if (e.target.classList.contains('lang-btn')) {
+    setLang(e.target.dataset.lang);
+  }
+});
+</script>
+
+</body>
+</html>
